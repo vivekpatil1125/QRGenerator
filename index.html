@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QR Code Generator</title>
+
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="light">
+  <div class="container">
+    <div class="top-bar">
+      <div></div>
+      <button class="mode-toggle" id="modeToggle">🌞 Light Mode</button>
+    </div>
+
+    <div class="card">
+      <h1>QR Code Generator</h1>
+      <p class="lead">Enter text, URL or any data and generate a downloadable QR code (PNG). Uses a public QR API.</p>
+
+      <div class="controls">
+        <input id="textInput" type="text" placeholder="Paste URL or text here — e.g. https://example.com" value="https://example.com">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:8px">
+            <select id="sizeSelect">
+              <option value="150">150×150</option>
+              <option value="220" selected>220×220</option>
+              <option value="300">300×300</option>
+              <option value="500">500×500</option>
+            </select>
+            <input id="colorInput" type="color" value="#000000" title="QR color">
+          </div>
+          <div style="display:flex;gap:8px">
+            <button id="genBtn">Generate</button>
+            <button id="clearBtn" class="ghost">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview">
+        <div>
+          <div class="qr-wrap">
+            <img id="qrImg" alt="QR preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><text x='10' y='20'>No QR yet</text></svg>">
+          </div>
+          <div class="actions">
+            <button id="downloadBtn">Download PNG</button>
+            <button id="copyUrlBtn" class="ghost">Copy Image URL</button>
+          </div>
+          <div class="hint">Tip: Right-click or long-press on the QR to save. For best clarity, use 300×300 for URLs.</div>
+        </div>
+
+        <div>
+          <div class="meta"><strong>Generated URL</strong></div>
+          <div id="generatedUrl" style="margin-top:8px;"></div>
+          <div style="margin-top:12px">
+            <label class="meta"><strong>Preview Info</strong></label>
+            <div style="margin-top:8px">Size: <span id="metaSize">—</span> · Color: <span id="metaColor">—</span></div>
+          </div>
+          <footer style="margin-top:16px">No data is stored by this page.</footer>
+        </div>
+      </div>
+    </div>
+    <div class="footer-credit" align="center">
+  Designed by <strong>Vivek Patil</strong>
+</div>
+
+  </div>
+
+  <!-- Link JS -->
+  <script src="script.js"></script>
+</body>
+</html>
